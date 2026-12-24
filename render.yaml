@@ -1,0 +1,65 @@
+# ┌───────────────────────────────────────────────────────────────────────────┐
+# │  ⌂  SATURUMAH.NET · FILE CONTRACT                                         │
+# │  ───────────────────────────────────────────────────────────────────────  │
+# │  File      : render.yaml                                                  │
+# │  Purpose   : Legacy/optional Render blueprint (primary deploy is Vercel)  │
+# │  Author    : Jack — Jack[at]SatuRumah[dot]Net                             │
+# │  GitHub    : https://github.com/setuju                                    │
+# │  Website   : https://saturumah.net                                        │
+# │  Created   : 2026-10-26                                                   │
+# │  License   : MIT                                                          │
+# └───────────────────────────────────────────────────────────────────────────┘
+
+services:
+  - type: web
+    name: webpulse-backend
+    runtime: node
+    plan: free
+    region: singapore
+    branch: main
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: SITE_URL
+        value: https://webpulse.saturumah.net
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DB_NAME
+        value: webpulse
+      - key: TIGERDATA_URL
+        sync: false
+      - key: ADMIN_USERNAME
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ADMIN_TOKEN_SECRET
+        sync: false
+      - key: OLLAMA_API_KEY
+        sync: false
+      - key: OLLAMA_BASE_URL
+        value: https://ollama.com/v1
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: ELEVENLABS_API_KEY
+        sync: false
+      - key: ELEVENLABS_VOICE_ID
+        value: pNInz6obpgDQGcFmaJgB
+      - key: BACKBOARD_API_KEY
+        sync: false
+      - key: SERPAPI_KEY
+        sync: false
+      - key: SENTRY_DSN
+        sync: false
+      - key: IP2WHOIS_API_KEY
+        sync: false
+      - key: WHOISXMLAPI_API_KEY
+        sync: false
+      - key: DISABLE_ELEVENLABS
+        value: "true"

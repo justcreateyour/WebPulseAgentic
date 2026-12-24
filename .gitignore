@@ -1,0 +1,17 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# WebPulse development backups & scratch
+.backup-*
+.last-*-backup
+recon-deep-*.txt
+mongodb-atlas-cli_*.deb
+.vercel/
+.vercel
+backups/

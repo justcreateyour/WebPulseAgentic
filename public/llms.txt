@@ -1,0 +1,16 @@
+# WebPulse: Domain Lifecycle & Service Status Inspector
+
+> A public domain forensics and lifecycle verification platform investigating active, retired/closed, parked, pivoted, relaunched, unregistered, and inconclusive web domains across DNS, WHOIS/RDAP, live HTTP checks, Wayback Machine, and Wikipedia signals.
+
+## Core Routes
+- [Domain Inspector (Home)](https://webpulse.saturumah.net/): Inspect live domain health, lifecycle status, and verified evidence ledger.
+- [Public Directory](https://webpulse.saturumah.net/gallery): Browse recorded domains organized by lifecycle status and service classification.
+- [Analytics](https://webpulse.saturumah.net/stats): View categorized domain counts, lifecycle distributions, and inspection activity.
+- [Architecture](https://webpulse.saturumah.net/tech): Inspect the verification pipeline, Refuse-to-Lie gates, storage, and observability stack.
+- [Sitemap](https://webpulse.saturumah.net/sitemap): Human-readable directory of WebPulse routes and archive paths.
+
+## Legal & Project Info
+- [Terms of Service](https://webpulse.saturumah.net/terms): Usage terms and verification disclaimers.
+- [Privacy Policy](https://webpulse.saturumah.net/privacy): Data processing and telemetry notes.
+- [Contact](https://webpulse.saturumah.net/contact): Maintainer links and contact channels.
+- [XML Sitemap](https://webpulse.saturumah.net/sitemap.xml): Machine-readable sitemap including dynamic domain and directory routes.

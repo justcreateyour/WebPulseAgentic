@@ -1,0 +1,69 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/recon.ts": {
+      "maxDuration": 30
+    },
+    "api/conjure.ts": {
+      "maxDuration": 60
+    },
+    "api/living-narrative.ts": {
+      "maxDuration": 30
+    },
+    "api/gallery.ts": {
+      "maxDuration": 15
+    },
+    "api/analytics.ts": {
+      "maxDuration": 15
+    },
+    "api/echoes.ts": {
+      "maxDuration": 15
+    },
+    "api/whois.ts": {
+      "maxDuration": 15
+    },
+    "api/wiki.ts": {
+      "maxDuration": 10
+    },
+    "api/verify-flag.ts": {
+      "maxDuration": 10
+    },
+    "api/admin/verify.ts": {
+      "maxDuration": 30
+    }
+  },
+  "headers": [
+    {
+      "source": "/admin/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/api/admin/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-store, max-age=0" },
+        { "key": "Access-Control-Allow-Methods", "value": "GET, POST, OPTIONS" },
+        { "key": "Access-Control-Allow-Headers", "value": "Content-Type, Authorization, X-Admin-Token" }
+      ]
+    },
+    {
+      "source": "/api/verify-flag",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-store, max-age=0" },
+        { "key": "Access-Control-Allow-Methods", "value": "POST, OPTIONS" },
+        { "key": "Access-Control-Allow-Headers", "value": "Content-Type" }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/analytics/trends",
+      "destination": "/api/analytics"
+    },
+    {
+      "source": "/((?!api/|assets/|robots\\.txt$|sitemap\\.xml$|llms\\.txt$).*)",
+      "destination": "/index.html"
+    }
+  ]
+}
