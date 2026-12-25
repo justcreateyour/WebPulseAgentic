@@ -1,0 +1,130 @@
+{
+  "schema_version": "0.1",
+  "name": "WebPulse Mesh",
+  "base_project": "WebPulse",
+  "description": "Browser-executed open agentic layer for domain lifecycle forensics, Refuse-to-Lie evidence verification (422 inconclusive), and federated web inspection.",
+  "url": "https://pulseagentic.vercel.app",
+  "runtime": {
+    "entry": "/agent-runtime.js",
+    "execution": "browser",
+    "byok": {
+      "supported": true,
+      "storage": "client-memory-only",
+      "server_relay": false
+    }
+  },
+  "capabilities": {
+    "chat": true,
+    "tool_calling": true,
+    "federation": true,
+    "consent_gates": true
+  },
+  "tools": [
+    {
+      "id": "inspect_domain",
+      "name": "Inspect Domain Lifecycle",
+      "description": "Runs multi-signal domain forensics (DNS, WHOIS/RDAP, HTTP Reality Check, Wayback Machine) with Refuse-to-Lie gate (returns 422 when evidence is inconclusive).",
+      "effect": "read",
+      "requires_confirmation": false,
+      "endpoint": "/api/recon",
+      "method": "GET",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "domain": { "type": "string" }
+        },
+        "required": ["domain"]
+      }
+    },
+    {
+      "id": "get_wiki_context",
+      "name": "Get Wikipedia Context",
+      "description": "Fetches disambiguation-filtered Wikipedia background for a domain or service.",
+      "effect": "read",
+      "requires_confirmation": false,
+      "endpoint": "/api/wiki",
+      "method": "GET",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "q": { "type": "string" }
+        },
+        "required": ["q"]
+      }
+    },
+    {
+      "id": "get_analytics_trends",
+      "name": "Get Lifecycle Trends",
+      "description": "Returns aggregated domain lifecycle counts and inspection activity.",
+      "effect": "read",
+      "requires_confirmation": false,
+      "endpoint": "/api/analytics/trends",
+      "method": "GET",
+      "parameters": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "id": "draft_field_note",
+      "name": "Draft Field Note",
+      "description": "Composes a local draft field note in browser state before submission.",
+      "effect": "write",
+      "requires_confirmation": true,
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "domain": { "type": "string" },
+          "note": { "type": "string" }
+        },
+        "required": ["domain", "note"]
+      }
+    },
+    {
+      "id": "publish_field_note",
+      "name": "Publish Field Note",
+      "description": "Submits a public field note to the domain directory.",
+      "effect": "irreversible",
+      "requires_confirmation": true,
+      "endpoint": "/api/notes",
+      "method": "POST",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "domain": { "type": "string" },
+          "content": { "type": "string" }
+        },
+        "required": ["domain", "content"]
+      }
+    },
+    {
+      "id": "submit_verification_flag",
+      "name": "Submit Verification Flag",
+      "description": "Queues a lifecycle classification flag for human review.",
+      "effect": "irreversible",
+      "requires_confirmation": true,
+      "endpoint": "/api/verify-flag",
+      "method": "POST",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "domain": { "type": "string" },
+          "suggested_status": { "type": "string" },
+          "reason": { "type": "string" }
+        },
+        "required": ["domain", "suggested_status"]
+      }
+    }
+  ],
+  "peers": [
+    {
+      "name": "NeuroScan",
+      "url": "https://neuro.saturumah.net",
+      "purpose": "Optional cross-URL accessibility audit handoff"
+    }
+  ],
+  "excluded_surfaces": [
+    "/api/admin/*",
+    "scripts/backup-and-delete-domain.ts"
+  ]
+}

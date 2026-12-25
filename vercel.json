@@ -1,38 +1,43 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
-    "api/recon.ts": {
-      "maxDuration": 30
-    },
-    "api/conjure.ts": {
-      "maxDuration": 60
-    },
-    "api/living-narrative.ts": {
-      "maxDuration": 30
-    },
-    "api/gallery.ts": {
-      "maxDuration": 15
-    },
-    "api/analytics.ts": {
-      "maxDuration": 15
-    },
-    "api/echoes.ts": {
-      "maxDuration": 15
-    },
-    "api/whois.ts": {
-      "maxDuration": 15
-    },
-    "api/wiki.ts": {
-      "maxDuration": 10
-    },
-    "api/verify-flag.ts": {
-      "maxDuration": 10
-    },
-    "api/admin/verify.ts": {
-      "maxDuration": 30
-    }
+    "api/recon.ts": { "maxDuration": 30 },
+    "api/conjure.ts": { "maxDuration": 60 },
+    "api/living-narrative.ts": { "maxDuration": 30 },
+    "api/gallery.ts": { "maxDuration": 15 },
+    "api/analytics.ts": { "maxDuration": 15 },
+    "api/echoes.ts": { "maxDuration": 15 },
+    "api/whois.ts": { "maxDuration": 15 },
+    "api/wiki.ts": { "maxDuration": 10 },
+    "api/verify-flag.ts": { "maxDuration": 10 },
+    "api/admin/verify.ts": { "maxDuration": 30 }
   },
   "headers": [
+    {
+      "source": "/agent-manifest.json",
+      "headers": [
+        { "key": "Content-Type", "value": "application/json; charset=utf-8" },
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Access-Control-Allow-Methods", "value": "GET, OPTIONS" },
+        { "key": "Cache-Control", "value": "public, max-age=300" }
+      ]
+    },
+    {
+      "source": "/agent-runtime.js",
+      "headers": [
+        { "key": "Content-Type", "value": "application/javascript; charset=utf-8" },
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Cache-Control", "value": "public, max-age=300" }
+      ]
+    },
+    {
+      "source": "/api/(recon|wiki|analytics|analytics/trends|gallery|whois|echoes)",
+      "headers": [
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Access-Control-Allow-Methods", "value": "GET, POST, OPTIONS" },
+        { "key": "Access-Control-Allow-Headers", "value": "Content-Type" }
+      ]
+    },
     {
       "source": "/admin/(.*)",
       "headers": [
@@ -62,7 +67,7 @@
       "destination": "/api/analytics"
     },
     {
-      "source": "/((?!api/|assets/|robots\\.txt$|sitemap\\.xml$|llms\\.txt$).*)",
+      "source": "/((?!api/|assets/|agent-manifest\\.json$|agent-runtime\\.js$|robots\\.txt$|sitemap\\.xml$|llms\\.txt$).*)",
       "destination": "/index.html"
     }
   ]
